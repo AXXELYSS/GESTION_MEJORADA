@@ -25,4 +25,16 @@ class LibraryFineServiceTest {
                 service.calcularMultaFinal(-1, 5.0, false)
         );
     }
+
+    @Test
+void testDescuentoEstudiante() {
+    double descuento = service.calcularDescuento(10, 5.0, true);
+    assertEquals(25.0, descuento, 0.001); // 10*5 = 50, descuento = 50*0.5 = 25
+}
+
+@Test
+void testDescuentoNoEstudiante() {
+    double descuento = service.calcularDescuento(10, 5.0, false);
+    assertEquals(0.0, descuento, 0.001);
+}
 }
